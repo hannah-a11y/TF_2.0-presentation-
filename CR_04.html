@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CR_04: 믿음 들여다보고 새롭게 바라보기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .auto-growing-textarea {
+            resize: none;
+            overflow-y: hidden;
+            min-height: 6rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen py-8">
+    <!-- Mobile App Screen Simulation -->
+    <div class="w-full max-w-sm mx-auto bg-gray-900 text-white rounded-3xl shadow-2xl overflow-hidden">
+        <div class="p-6">
+            <!-- Dynamic Content Section: AI가 생성하는 부분 -->
+            <div class="space-y-4 mb-6">
+                <h1 class="text-2xl font-bold text-center">내 생각, 다시 들여다보기</h1>
+                <div class="text-gray-300 text-sm leading-relaxed space-y-3">
+                    <p id="task-rationale">
+                        <!-- AI가 생성할 내용 예시 -->
+                        OOO님, 지난번 과제에서 점검했던 나의 믿음을 오늘은 더 깊이 탐색해보려 합니다. 생각을 객관적으로 분석하고 더 건강한 생각으로 바꾸는 중요한 훈련입니다.
+                    </p>
+                    <p id="task-instruction">
+                        <!-- AI가 생성할 내용 예시 -->
+                        아래에 제시된 OOO님의 믿음에 대해, 근거와 반대 증거를 찾아본 후, 이를 바탕으로 새롭고 균형 잡힌 '대안 사고'를 만들어주세요.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Static UI Template Section: 고정된 UI 부분 -->
+            <div class="space-y-6">
+                <!-- 1. 내가 자주 떠올리는 생각 (CR_03에서 가져온 데이터) -->
+                <div>
+                    <label class="block text-base font-semibold text-gray-400 mb-2">내가 자주 떠올리는 생각</label>
+                    <div class="p-4 bg-gray-800/70 border border-gray-700 rounded-xl">
+                        <p class="text-white text-center italic">"어젯밤 잠을 설쳤으니, 오늘 하루는 망했다."</p>
+                    </div>
+                </div>
+
+                <!-- 2. 근거와 반증 탐색 (CR_04) -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="evidence_for" class="block text-base font-semibold text-blue-400 mb-2"> 그 생각이 맞다고 느낀 이유는?</label>
+                        <textarea 
+                            id="evidence_for" 
+                            class="auto-growing-textarea w-full p-3 bg-gray-800 border border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500"
+                            placeholder="왜 그렇게 생각하시나요?&#10;예: 잠을 설친 날은 항상 아침에 머리가 멍하다."
+                            oninput="autoGrow(this)"></textarea>
+                    </div>
+                    <div>
+                        <label for="evidence_against" class="block text-base font-semibold text-blue-400 mb-2">꼭 그렇지만은 않았던 경험이 있었나요?</label>
+                        <textarea 
+                            id="evidence_against" 
+                            class="auto-growing-textarea w-full p-3 bg-gray-800 border border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500"
+                            placeholder="예외는 없었나요?&#10;예: 지난주에도 설쳤지만, 오후에는 괜찮아져서 일을 잘 마쳤다."
+                            oninput="autoGrow(this)"></textarea>
+                    </div>
+                </div>
+                            <!-- Submission Button -->
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl mt-8 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-blue-500 transition-all duration-200">
+                기록하기
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function autoGrow(element) {
+            element.style.height = "auto";
+            element.style.height = (element.scrollHeight) + "px";
+        }
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('.auto-growing-textarea').forEach(textarea => {
+                autoGrow(textarea);
+            });
+        });
+    </script>
+</body>
+</html>
+ 
